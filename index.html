@@ -1,55 +1,1123 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+<!doctype html>
+<html lang="pt-BR">
 <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes" />
+  <title>Ficha de Treino • Joana D'arc ✨</title>
+  
+  <!-- Fonte moderna e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    :root {
+      --bg-primary: #0a0a14;
+      --bg-secondary: #14141f;
+      --surface: #1e1e2d;
+      --surface-light: #2a2a3a;
+      --text-primary: #ffffff;
+      --text-secondary: #e0e0e0;
+      --accent-pink: #ff69b4;
+      --accent-purple: #b77bff;
+      --accent-gradient: linear-gradient(135deg, #ff69b4 0%, #b77bff 100%);
+      --success: #10b981;
+      --success-gradient: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      --warning: #f59e0b;
+      --warning-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      --danger: #ef4444;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --border: 1px solid #3a3a4a;
+      --blur: blur(10px);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-<title>Treino da Joana</title>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.5;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-<link rel="stylesheet" href="style.css">
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(120deg, #ff1493, #8b5cf6);
+      border-bottom: var(--border);
+    }
 
+    .header-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: white;
+      flex-shrink: 0;
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .foto-perfil {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #ff69b4, #b77bff);
+    }
+
+    .brand-text {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 0.25rem;
+    }
+
+    .student-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.35rem 0.7rem;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.75rem;
+      backdrop-filter: var(--blur);
+      color: white;
+      font-weight: 500;
+    }
+
+    .info-item i {
+      color: white;
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    .info-item strong {
+      color: white;
+      font-weight: 700;
+      margin-left: 0.1rem;
+    }
+
+    .info-item.warning {
+      background: rgba(245, 158, 11, 0.3);
+      border-color: var(--warning);
+      animation: pulse 2s infinite;
+    }
+
+    .info-item.warning i {
+      color: var(--warning);
+    }
+
+    .info-item.danger {
+      background: rgba(239, 68, 68, 0.3);
+      border-color: var(--danger);
+      animation: pulse 1s infinite;
+    }
+
+    .info-item.danger i {
+      color: var(--danger);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    .date-badge {
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: var(--blur);
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 0.75rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .date-badge i {
+      font-size: 0.75rem;
+    }
+
+    .program-tabs {
+      max-width: 1280px;
+      margin: 1rem auto 0;
+      padding: 0 1rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .program-tab {
+      background: var(--surface);
+      border: var(--border);
+      color: var(--text-secondary);
+      padding: 0.75rem 1.5rem;
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: var(--transition);
+      flex: 1;
+      max-width: 200px;
+    }
+
+    .program-tab.active {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+    }
+
+    .program-tab i {
+      margin-right: 0.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 1rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      padding: 1rem 1.25rem;
+      border-bottom: var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-header h2 i {
+      color: var(--accent-pink);
+    }
+
+    .warmup-section {
+      background: rgba(183, 123, 255, 0.1);
+      border-left: 4px solid var(--accent-purple);
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+    }
+
+    .warmup-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .warmup-item {
+      background: var(--surface);
+      border: var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .warmup-item span:first-child {
+      color: var(--text-secondary);
+    }
+
+    .warmup-item span:last-child {
+      font-weight: 600;
+      color: var(--accent-purple);
+    }
+
+    .card-content {
+      padding: 1.25rem;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .progress-container {
+      background: var(--surface-light);
+      border-radius: 100px;
+      height: 8px;
+      width: 100%;
+      margin-bottom: 1.25rem;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(135deg, #34d399, #10b981);
+      border-radius: 100px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .info-box {
+      background: var(--surface-light);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-light);
+      padding: 0.6rem 1rem;
+      border-radius: 100px;
+      border: var(--border);
+      margin-bottom: 1.25rem;
+    }
+
+    .search-box i {
+      color: var(--accent-pink);
+      font-size: 0.9rem;
+    }
+
+    .search-box input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .exercise-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .exercise-item {
+      background: var(--surface-light);
+      border: var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .exercise-item.completed {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .exercise-header {
+      width: 100%;
+      padding: 1rem;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .exercise-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .exercise-number {
+      width: 36px;
+      height: 36px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--accent-pink);
+      border: var(--border);
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+
+    .exercise-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      word-break: break-word;
+    }
+
+    .exercise-meta {
+      display: flex;
+      gap: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .exercise-meta span {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 0.2rem 0.5rem;
+      border-radius: 20px;
+    }
+
+    .exercise-meta i {
+      color: var(--accent-pink);
+      font-size: 0.7rem;
+    }
+
+    .exercise-timestamp {
+      font-size: 0.7rem;
+      color: var(--success);
+      margin-top: 0.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .exercise-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .btn-complete {
+      background: var(--surface);
+      border: var(--border);
+      color: var(--text-secondary);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-complete.completed {
+      background: linear-gradient(135deg, #34d399, #10b981);
+      color: white;
+      border: none;
+    }
+
+    .chevron {
+      width: 32px;
+      height: 32px;
+      background: var(--surface);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      border: var(--border);
+      transition: var(--transition);
+    }
+
+    .exercise-item.open .chevron {
+      transform: rotate(180deg);
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+    }
+
+    .exercise-panel {
+      display: none;
+      padding: 1rem;
+      border-top: var(--border);
+      background: var(--surface);
+    }
+
+    .exercise-item.open .exercise-panel {
+      display: block;
+    }
+
+    .media-container {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: var(--border);
+      aspect-ratio: 16/9;
+      background: var(--surface-light);
+    }
+
+    .media-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border-radius: 100px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--text-primary);
+      border: var(--border);
+    }
+
+    .btn-youtube {
+      background: #ff0000;
+      color: white;
+    }
+
+    .history-filters {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--surface-light);
+      border: var(--border);
+      color: var(--text-secondary);
+      padding: 0.4rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent-gradient);
+      color: white;
+      border: none;
+    }
+
+    .history-item {
+      font-size: 0.8rem;
+      padding: 0.6rem;
+      margin: 0.4rem 0;
+      background: var(--surface-light);
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--accent-pink);
+    }
+
+    .history-date {
+      color: var(--text-secondary);
+      font-size: 0.7rem;
+      margin-top: 0.2rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.15rem 0.4rem;
+      border-radius: 100px;
+      display: inline-block;
+    }
+
+    .stats-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .alert-banner {
+      background: var(--warning-gradient);
+      color: white;
+      padding: 0.75rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      animation: pulse 2s infinite;
+    }
+
+    footer {
+      margin: 1.5rem 1rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="logo">
+          <div class="foto-perfil" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ff69b4,#b77bff);color:white;font-weight:bold;font-size:1.5rem;">JD</div>
+        </div>
+        <div class="brand-text">
+          <h1>Joana D'arc de Oliveira Alves</h1>
+          <div class="student-info" id="student-info-mobile">
+            <!-- Info será preenchida via JS -->
+          </div>
+        </div>
+      </div>
+      <div class="date-badge" id="current-date-badge">
+        <i class="fas fa-calendar-day"></i>
+        <span>...</span>
+      </div>
+    </div>
+  </header>
 
-<h1>Treino da Joana</h1>
+  <div class="program-tabs">
+    <button class="program-tab active" data-program="A"><i class="fas fa-dumbbell"></i> Programa A</button>
+    <button class="program-tab" data-program="B"><i class="fas fa-dumbbell"></i> Programa B</button>
+  </div>
 
-<div class="tabs">
+  <div class="container">
+    <main>
+      <div class="card" id="program-card">
+        <div class="card-header">
+          <h2><i class="fas fa-dumbbell"></i> <span id="program-title">Programa A</span></h2>
+          <span class="badge" style="background:var(--surface-light);padding:0.4rem 0.8rem;border-radius:100px;font-size:0.75rem;">
+            <i class="fas fa-clock"></i> 45s intervalo
+          </span>
+        </div>
+        
+        <div class="card-content">
+          <div id="ficha-alert" style="display: none;"></div>
+          
+          <div class="progress-text">
+            <span><i class="fas fa-check-circle"></i> Progresso</span>
+            <span id="progress-count">0/0</span>
+          </div>
+          <div class="progress-container">
+            <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+          </div>
 
-<button id="tabA" onclick="trocarPrograma('A')" class="active">Programa A</button>
-<button id="tabB" onclick="trocarPrograma('B')">Programa B</button>
+          <div class="info-box">
+            <span><i class="fas fa-heart"></i> <span id="program-info">Programa A: Membros inferiores</span></span>
+            <span><i class="fas fa-star"></i> Total: <span id="total-exercises">0</span></span>
+          </div>
 
-</div>
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input id="q" type="search" placeholder="Buscar exercício..." />
+          </div>
 
-<div class="progressContainer">
+          <div id="warmup-container"></div>
+          <div id="list" class="exercise-list"></div>
+        </div>
+      </div>
+    </main>
 
-<div id="progress"></div>
+    <aside>
+      <div class="card">
+        <div class="card-header">
+          <h2><i class="fas fa-history"></i> Histórico</h2>
+          <button class="filter-btn" id="clear-history-btn" style="padding:0.3rem 0.6rem;">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+        <div class="card-content">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+            <span style="color:var(--text-secondary);">Total:</span>
+            <span class="stats-number" id="total-records">0</span>
+          </div>
+          
+          <div class="history-filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="today">Hoje</button>
+            <button class="filter-btn" data-filter="week">Semana</button>
+            <button class="filter-btn" data-filter="month">Mês</button>
+          </div>
+          
+          <div id="history-list" style="max-height: 300px; overflow-y: auto;"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
 
-</div>
+  <footer>
+    <i class="fas fa-heart" style="color:var(--accent-pink);"></i> Hyper9 Academia • Profª Bárbara Silva • Reavaliação: 15/06/2026
+  </footer>
 
-<div id="progressText"></div>
+  <script>
+    // Elementos DOM
+    const list = document.getElementById("list");
+    const q = document.getElementById("q");
+    const progressCount = document.getElementById("progress-count");
+    const progressBar = document.getElementById("progress-bar");
+    const currentDateBadge = document.getElementById("current-date-badge");
+    const historyList = document.getElementById("history-list");
+    const clearHistoryBtn = document.getElementById("clear-history-btn");
+    const totalRecords = document.getElementById("total-records");
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const studentInfoMobile = document.getElementById("student-info-mobile");
+    const fichaAlert = document.getElementById("ficha-alert");
+    const programTitle = document.getElementById("program-title");
+    const programInfo = document.getElementById("program-info");
+    const totalExercises = document.getElementById("total-exercises");
+    const warmupContainer = document.getElementById("warmup-container");
+    const programTabs = document.querySelectorAll('.program-tab');
 
-<div id="listaExercicios"></div>
+    let currentFilter = 'all';
+    let currentProgram = 'A';
+    
+    // Dados da aluna
+    const ALUNA = {
+      nome: "Joana D'arc de Oliveira Alves",
+      nascimento: "1976-10-01",
+      dataInicio: "2026-03-09",
+      dataReavaliacao: "2026-06-15",
+      professor: "Bárbara Silva",
+      objetivo: "Perda de gordura / Ganho condicionamento"
+    };
 
-<button onclick="iniciarDescanso()" class="descanso">
-Iniciar descanso
-</button>
+    // Dados dos programas
+    const PROGRAMS = {
+      A: {
+        name: "Programa A",
+        info: "Membros inferiores e core",
+        warmup: [
+          { name: "Mobilidade de quadril", series: "1", reps: "20" },
+          { name: "Mobilidade torácica", series: "1", reps: "15" },
+          { name: "Mobilidade escapular + alongamento", series: "1", reps: "20" }
+        ],
+        exercises: [
+          { n:1, name:"Abdominal livre", sets:"3", reps:"15", load:"—", id:"qUh-zp4cWgM" },
+          { n:2, name:"Afundo", sets:"3", reps:"15", load:"—", id:"A4G7N5qS-u4" },
+          { n:3, name:"Agachamento (box)", sets:"3", reps:"15", load:"—", id:"iq8f4_t6Xp0" },
+          { n:4, name:"Panturrilha", sets:"3", reps:"15", load:"—", id:"S02CmsWptNw" },
+          { n:5, name:"Abdominal infra", sets:"3", reps:"15", load:"—", id:"9h8TkzZwUwY" },
+          { n:6, name:"Abdominal supra", sets:"3", reps:"15", load:"—", id:"n-6f-BnJzOw" },
+          { n:7, name:"Prancha", sets:"3", reps:"12 seg", load:"—", id:"DoOtkRaL1BI" },
+          { n:8, name:"Agachamento sumô", sets:"3", reps:"12", load:"—", id:"V5_5hM06MOo" },
+          { n:9, name:"Abdutor + Adutor", sets:"3", reps:"20 + 20", load:"—", id:"e2gmqTG1OgQ" }
+        ]
+      },
+      B: {
+        name: "Programa B",
+        info: "Membros superiores e core",
+        warmup: [
+          { name: "Mobilidade de ombro", series: "1", reps: "20" },
+          { name: "Ativação escapular", series: "1", reps: "15" },
+          { name: "Mobilidade ombro L4", series: "1", reps: "20" }
+        ],
+        exercises: [
+          { n:1, name:"Puxada frontal", sets:"3", reps:"15", load:"40 kg", id:"bFupUhNlGys" },
+          { n:2, name:"Puxada supinada", sets:"3", reps:"15", load:"40 kg", id:"zg1MSZR-y4Y" },
+          { n:3, name:"Remada com cabo", sets:"3", reps:"15", load:"40 kg", id:"GZqWc98R45U" },
+          { n:4, name:"Remada baixa", sets:"3", reps:"10 + 10 + 10", load:"30 kg", id:"r_I8VWvRYms" },
+          { n:5, name:"Tríceps na polia", sets:"3", reps:"15", load:"5 kg", id:"YscijrFbC5k" },
+          { n:6, name:"Elevação lateral", sets:"3", reps:"12", load:"3 kg", id:"3Vc9vI62Z04" },
+          { n:7, name:"Rosca direta", sets:"3", reps:"12", load:"3 kg", id:"7OVHjHc8pI0" },
+          { n:8, name:"Tríceps francês", sets:"3", reps:"15", load:"5 kg", id:"VakpIeaaeXA" },
+          { n:9, name:"Abdômen na máquina", sets:"3", reps:"15 a 20", load:"5 kg", id:"0HpnP3i9oJo" }
+        ]
+      }
+    };
 
-<div id="timer"></div>
+    function formatDateBr(dateStr) {
+      if (!dateStr) return '';
+      const [year, month, day] = dateStr.split('-');
+      return `${day}/${month}/${year}`;
+    }
 
-<h2>Estatística da semana</h2>
-<div id="statsSemana"></div>
+    function calcularIdade(dataNascimento) {
+      if (!dataNascimento) return 0;
+      const [ano, mes, dia] = dataNascimento.split('-');
+      const nasc = new Date(ano, mes - 1, dia);
+      const hoje = new Date();
+      let idade = hoje.getFullYear() - nasc.getFullYear();
+      const mesDiff = hoje.getMonth() - nasc.getMonth();
+      if (mesDiff < 0 || (mesDiff === 0 && hoje.getDate() < nasc.getDate())) idade--;
+      return idade;
+    }
 
-<h2>Histórico</h2>
-<div id="historico"></div>
+    function calcularDiasParaReavaliacao(dataReavaliacao) {
+      if (!dataReavaliacao) return 0;
+      const hoje = new Date();
+      const [ano, mes, dia] = dataReavaliacao.split('-');
+      const reavaliacao = new Date(ano, mes - 1, dia);
+      const diffTime = reavaliacao - hoje;
+      return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    }
 
-<button onclick="ativarModoPersonal()" class="personal">
-Modo personal trainer
-</button>
+    function renderStudentInfo() {
+      const idade = calcularIdade(ALUNA.nascimento);
+      const diasParaReavaliacao = calcularDiasParaReavaliacao(ALUNA.dataReavaliacao);
+      
+      let alertClass = '';
+      let alertIcon = 'fa-calendar-check';
+      let alertText = '';
+      
+      if (diasParaReavaliacao <= 0) {
+        alertClass = 'danger';
+        alertIcon = 'fa-exclamation-triangle';
+        alertText = 'VENCIDA!';
+        fichaAlert.style.display = 'block';
+        fichaAlert.innerHTML = `<div class="alert-banner"><i class="fas fa-exclamation-triangle"></i> REAVALIAÇÃO VENCIDA! ⚠️</div>`;
+      } else if (diasParaReavaliacao <= 7) {
+        alertClass = 'warning';
+        alertIcon = 'fa-clock';
+        alertText = `Faltam ${diasParaReavaliacao} dias`;
+        fichaAlert.style.display = 'block';
+        fichaAlert.innerHTML = `<div class="alert-banner"><i class="fas fa-clock"></i> Reavaliação em ${diasParaReavaliacao} dias ⏰</div>`;
+      } else {
+        fichaAlert.style.display = 'none';
+      }
+      
+      studentInfoMobile.innerHTML = `
+        <span class="info-item"><i class="fas fa-birthday-cake"></i> ${formatDateBr(ALUNA.nascimento)} (${idade} anos)</span>
+        <span class="info-item"><i class="fas fa-calendar-plus"></i> Início: ${formatDateBr(ALUNA.dataInicio)}</span>
+        <span class="info-item ${alertClass}"><i class="fas ${alertIcon}"></i> Reavaliação: ${formatDateBr(ALUNA.dataReavaliacao)} ${alertText}</span>
+        <span class="info-item"><i class="fas fa-user-tie"></i> ${ALUNA.professor}</span>
+      `;
+    }
 
-<script src="script.js"></script>
+    function getCurrentDate() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const day = String(now.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+    
+    function formatDateForDisplay(dateStr) {
+      const [year, month, day] = dateStr.split('-');
+      const date = new Date(year, month - 1, day);
+      const dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+      return `${dias[date.getDay()].substring(0,3)}, ${day}/${month}`;
+    }
 
+    function getCurrentDateTime() {
+      const now = new Date();
+      return `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+    }
+    
+    const today = getCurrentDate();
+    currentDateBadge.innerHTML = `<i class="fas fa-calendar-day"></i> <span>${formatDateForDisplay(today)}</span>`;
+    renderStudentInfo();
+    
+    const lastVisit = localStorage.getItem('joana_lastVisitDate');
+    if (lastVisit !== today) {
+      localStorage.removeItem('joana_completedExercises');
+      localStorage.setItem('joana_lastVisitDate', today);
+    }
+    
+    let completedExercises = JSON.parse(localStorage.getItem('joana_completedExercises')) || {};
+    let permanentHistory = JSON.parse(localStorage.getItem('joana_permanentHistory')) || [];
+
+    function getExerciseKey(program, exercise) { return `${program}-${exercise.n}`; }
+
+    function isSameWeek(date1, date2) {
+      const d1 = new Date(date1), d2 = new Date(date2);
+      const d1Week = Math.floor((d1 - new Date(d1.getFullYear(),0,1)) / (7*24*60*60*1000));
+      const d2Week = Math.floor((d2 - new Date(d2.getFullYear(),0,1)) / (7*24*60*60*1000));
+      return d1Week === d2Week && d1.getFullYear() === d2.getFullYear();
+    }
+
+    function isSameMonth(date1, date2) {
+      const d1 = new Date(date1), d2 = new Date(date2);
+      return d1.getMonth() === d2.getMonth() && d1.getFullYear() === d2.getFullYear();
+    }
+
+    function filterHistoryByDate(entries, filter) {
+      const todayStr = getCurrentDate();
+      return entries.filter(entry => {
+        switch(filter) {
+          case 'today': return entry.date === todayStr;
+          case 'week': return isSameWeek(entry.date, todayStr);
+          case 'month': return isSameMonth(entry.date, todayStr);
+          default: return true;
+        }
+      });
+    }
+
+    function addToHistory(program, exercise) {
+      permanentHistory.unshift({
+        id: Date.now() + Math.random(),
+        program: program,
+        exerciseNumber: exercise.n,
+        exerciseName: exercise.name,
+        time: getCurrentDateTime(),
+        date: today
+      });
+      localStorage.setItem('joana_permanentHistory', JSON.stringify(permanentHistory));
+      updateTotalRecords();
+      renderHistory(currentFilter);
+    }
+
+    function removeFromHistory(program, exercise) {
+      permanentHistory = permanentHistory.filter(e => !(e.program === program && e.exerciseNumber === exercise.n && e.date === today));
+      localStorage.setItem('joana_permanentHistory', JSON.stringify(permanentHistory));
+      updateTotalRecords();
+      renderHistory(currentFilter);
+    }
+
+    function updateTotalRecords() {
+      totalRecords.textContent = permanentHistory.length;
+    }
+
+    function renderHistory(filter = 'all') {
+      currentFilter = filter;
+      filterBtns.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === filter) btn.classList.add('active');
+      });
+      
+      const filtered = filterHistoryByDate(permanentHistory, filter);
+      if (filtered.length === 0) {
+        historyList.innerHTML = '<div style="color:var(--text-secondary);text-align:center;padding:1rem;">Nenhum registro</div>';
+        return;
+      }
+      
+      let html = '';
+      filtered.forEach(entry => {
+        const [y,m,d] = entry.date.split('-');
+        html += `<div class="history-item"><i class="fas fa-check-circle" style="color:var(--success);"></i> <strong>#${entry.exerciseNumber}</strong> ${entry.exerciseName}<div><span class="history-date"><i class="fas fa-calendar-alt"></i> ${d}/${m}/${y}</span> <span style="color:var(--success);font-size:0.7rem;"><i class="fas fa-clock"></i> ${entry.time}</span></div></div>`;
+      });
+      historyList.innerHTML = html;
+    }
+
+    function toggleComplete(program, exercise, button) {
+      const key = getExerciseKey(program, exercise);
+      if (completedExercises[key]) {
+        delete completedExercises[key];
+        button.classList.remove('completed');
+        button.innerHTML = '<i class="fas fa-circle"></i>';
+        removeFromHistory(program, exercise);
+      } else {
+        completedExercises[key] = true;
+        button.classList.add('completed');
+        button.innerHTML = '<i class="fas fa-check"></i>';
+        addToHistory(program, exercise);
+      }
+      localStorage.setItem('joana_completedExercises', JSON.stringify(completedExercises));
+      button.closest('.exercise-item').classList.toggle('completed');
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const programData = PROGRAMS[currentProgram];
+      const total = programData.exercises.length;
+      let completed = 0;
+      programData.exercises.forEach(item => { if (completedExercises[getExerciseKey(currentProgram, item)]) completed++; });
+      progressCount.textContent = `${completed}/${total}`;
+      progressBar.style.width = total > 0 ? `${(completed/total)*100}%` : '0%';
+    }
+
+    function clearAllHistory() {
+      if (confirm('Apagar todo histórico?')) {
+        completedExercises = {};
+        permanentHistory = [];
+        localStorage.setItem('joana_completedExercises', '{}');
+        localStorage.setItem('joana_permanentHistory', '[]');
+        renderProgram(); updateTotalRecords(); renderHistory(currentFilter);
+      }
+    }
+
+    function renderWarmup() {
+      const programData = PROGRAMS[currentProgram];
+      if (!programData.warmup) return '';
+      
+      let html = `
+        <div class="warmup-section">
+          <div class="warmup-title">
+            <i class="fas fa-heart-circle"></i> Mobilidade / Aquecimento
+          </div>
+          <div class="warmup-grid">
+      `;
+      
+      programData.warmup.forEach(item => {
+        html += `
+          <div class="warmup-item">
+            <span>${item.name}</span>
+            <span>${item.series}x${item.reps}</span>
+          </div>
+        `;
+      });
+      
+      html += `</div></div>`;
+      return html;
+    }
+
+    function renderProgram() {
+      const programData = PROGRAMS[currentProgram];
+      programTitle.textContent = programData.name;
+      programInfo.textContent = programData.info;
+      totalExercises.textContent = programData.exercises.length;
+      
+      const query = q.value.toLowerCase().trim();
+      
+      // Render warmup
+      warmupContainer.innerHTML = renderWarmup();
+      
+      // Render exercises
+      list.innerHTML = "";
+      const items = programData.exercises.filter(i => !query || i.name.toLowerCase().includes(query));
+
+      items.forEach(item => {
+        const isCompleted = completedExercises[getExerciseKey(currentProgram, item)];
+        const todayEntry = permanentHistory.find(e => e.program === currentProgram && e.exerciseNumber === item.n && e.date === today);
+        
+        list.innerHTML += `
+          <div class="exercise-item ${isCompleted ? 'completed' : ''}">
+            <button class="exercise-header">
+              <div class="exercise-info">
+                <div class="exercise-number">${item.n}</div>
+                <div>
+                  <div class="exercise-name">${item.name}</div>
+                  <div class="exercise-meta">
+                    <span><i class="fas fa-layer-group"></i> ${item.sets}</span>
+                    <span><i class="fas fa-repeat"></i> ${item.reps}</span>
+                    <span><i class="fas fa-weight-hanging"></i> ${item.load}</span>
+                  </div>
+                  ${todayEntry ? `<div class="exercise-timestamp"><i class="fas fa-clock"></i> ${todayEntry.time}</div>` : ''}
+                </div>
+              </div>
+              <div class="exercise-actions">
+                <div class="btn-complete ${isCompleted ? 'completed' : ''}">${isCompleted ? '<i class="fas fa-check"></i>' : '<i class="fas fa-circle"></i>'}</div>
+                <div class="chevron"><i class="fas fa-chevron-down"></i></div>
+              </div>
+            </button>
+            <div class="exercise-panel">
+              <div class="media-container"><img src="https://img.youtube.com/vi/${item.id}/hqdefault.jpg" loading="lazy"></div>
+              <div class="action-buttons"><a href="https://youtube.com/watch?v=${item.id}" class="btn btn-youtube" target="_blank"><i class="fab fa-youtube"></i> Assistir</a></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // Add event listeners
+      document.querySelectorAll('.exercise-header').forEach(header => {
+        header.addEventListener('click', (e) => {
+          e.preventDefault();
+          header.closest('.exercise-item').classList.toggle('open');
+        });
+      });
+
+      document.querySelectorAll('.btn-complete').forEach((btn, idx) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleComplete(currentProgram, items[idx], btn);
+        });
+      });
+
+      if (items.length === 0) list.innerHTML = '<div class="empty-state" style="text-align:center;padding:2rem;color:var(--text-secondary);"><i class="fas fa-heart" style="font-size:2rem;margin-bottom:1rem;"></i><p>Nenhum exercício encontrado</p></div>';
+      updateProgress();
+    }
+
+    // Event listeners
+    q.addEventListener('input', renderProgram);
+    clearHistoryBtn.addEventListener('click', clearAllHistory);
+    filterBtns.forEach(btn => btn.addEventListener('click', () => renderHistory(btn.dataset.filter)));
+    
+    programTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        programTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentProgram = tab.dataset.program;
+        renderProgram();
+      });
+    });
+    
+    // Initial render
+    renderProgram();
+    updateTotalRecords();
+    renderHistory('all');
+  </script>
 </body>
 </html>
