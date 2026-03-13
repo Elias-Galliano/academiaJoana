@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Treino da Joana</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1>Treino da Joana</h1>
+
+<div class="tabs">
+
+<button id="tabA" onclick="trocarPrograma('A')" class="active">Programa A</button>
+<button id="tabB" onclick="trocarPrograma('B')">Programa B</button>
+
+</div>
+
+<div class="progressContainer">
+
+<div id="progress"></div>
+
+</div>
+
+<div id="progressText"></div>
+
+<div id="listaExercicios"></div>
+
+<button onclick="iniciarDescanso()" class="descanso">
+Iniciar descanso
+</button>
+
+<div id="timer"></div>
+
+<h2>Estatística da semana</h2>
+<div id="statsSemana"></div>
+
+<h2>Histórico</h2>
+<div id="historico"></div>
+
+<button onclick="ativarModoPersonal()" class="personal">
+Modo personal trainer
+</button>
+
+<script src="script.js"></script>
+
+</body>
+</html>
